@@ -6,7 +6,6 @@ public class Emprestimo {
     private Livro livro;
     private String nomeUsuario;
     private LocalDate dataEmprestimo;
-    private LocalDate dataDevolucao;
     private boolean ativo;
 
     public Emprestimo(Livro livro, String nomeUsuario) {

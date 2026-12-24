@@ -7,14 +7,13 @@ public class Livro {
     private Autor autor;
     private Boolean disponivel;
     private LocalDate dataCadastro;
-    private LocalDate dataAtualização;
 
     public Livro(String titulo, Autor autor) {
         this.id = contadorId++;
         this.titulo = titulo;
         this.autor = autor;
         this.disponivel = true;
-        this.dataCadastro = LocalDate.now();;
+        this.dataCadastro = LocalDate.now();
     }
 
     public String getTitulo() {

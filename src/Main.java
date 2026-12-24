@@ -11,7 +11,7 @@ public class Main {
 
         while (true) {
             System.out.println("---------- Menu ----------\n1. Adicionar Livro\n2. Listar Livros" +
-                    "\n3. Realizar Emprestimo\n4. Sair\n--------------------------\n\nDigite uma opção: ");
+                    "\n3. Realizar Empréstimo\n4. Sair\n--------------------------\n\nDigite uma opção: ");
 
             try {
                 int entrada = Integer.parseInt(sc.nextLine().trim());
@@ -23,22 +23,22 @@ public class Main {
                         System.out.println("Digite o nome do autor: ");
                         String nomeAutor = sc.nextLine();
                         System.out.println("Digite a data de nascimento do autor (dd/mm/aaaa): ");
-                        String dataNacimentoStr = sc.nextLine();
-                        LocalDate dataNascimento = LocalDate.parse(dataNacimentoStr, formatter);
+                        String dataNascimentoStr = sc.nextLine();
+                        LocalDate dataNascimento = LocalDate.parse(dataNascimentoStr, formatter);
                         Autor autor = new Autor(nomeAutor, dataNascimento);
                         Livro livro = new Livro(tituloLivro, autor);
-                        biblioteca.adicionar_livro(livro, autor);
+                        biblioteca.adicionarLivro(livro, autor);
                         System.out.printf("\n>>> Livro \"%s\" adicionado\n\n", tituloLivro);
                         break;
                     case 2:
-                        biblioteca.listar_livros();
+                        biblioteca.listarLivros();
                         break;
                     case 3:
                         System.out.println("Digite o nome do usuário que fará o empréstimo:");
                         String nomeUsuario = sc.nextLine();
                         System.out.println("Digite o nome do livro: ");
                         String tituloParaEmprestimo = sc.nextLine();
-                        biblioteca.realizar_empréstimo(tituloParaEmprestimo, nomeUsuario);
+                        biblioteca.realizarEmprestimo(tituloParaEmprestimo, nomeUsuario);
                         break;
                     case 4:
                         return;
