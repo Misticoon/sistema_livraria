@@ -1,5 +1,6 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class Main {
@@ -11,10 +12,10 @@ public class Main {
         while (true) {
             System.out.println("---------- Menu ----------\n1. Adicionar Livro\n2. Listar Livros" +
                     "\n3. Realizar Emprestimo\n4. Sair\n--------------------------\n\nDigite uma opção: ");
-            int entrada = sc.nextInt();
-            sc.nextLine();
 
             try {
+                int entrada = Integer.parseInt(sc.nextLine().trim());
+
                 switch (entrada) {
                     case 1:
                         System.out.println("Digite o nome do livro: ");
@@ -44,7 +45,8 @@ public class Main {
                     default:
                         System.err.println("Opção inválida. Tente novamente.");
                 }
-            } catch (Exception e) {
+            } catch (NumberFormatException | DateTimeParseException e) {
+                // Opção do menu não numérica ou data fora do padrão dd/mm/aaaa
                 System.err.println("\nErro: formato inválido!\n");
             }
         }

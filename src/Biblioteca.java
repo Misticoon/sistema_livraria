@@ -28,19 +28,26 @@ public class Biblioteca {
     }
 
     public void realizar_empréstimo(String titulo, String nomeUsuario) {
-        if (livros.size() != 0) {
-            for (Livro livro : livros) {
-                if (livro.getTitulo().equalsIgnoreCase(titulo)) {
-                    if (livro.getDisponivel().equals(true)) {
-                        livro.setDisponivel(false);
-                        Emprestimo emprestimo = new Emprestimo(livro, nomeUsuario);
-                        emprestimos.add(emprestimo);
-                        System.out.println("\n>>> Livro emprestado com sucesso!\n");
-                    } else {
-                        System.out.println("\n>>> Livro já está emprestado.\n");
-                    }
+        boolean encontrado = false;
+
+        for (Livro livro : livros) {
+            if (livro.getTitulo().equalsIgnoreCase(titulo)) {
+                encontrado = true;
+
+                // Empresta apenas a primeira cópia disponível
+                if (livro.getDisponivel()) {
+                    livro.setDisponivel(false);
+                    emprestimos.add(new Emprestimo(livro, nomeUsuario));
+                    System.out.println("\n>>> Livro emprestado com sucesso!\n");
+                    return;
                 }
             }
-        } else System.out.println("\n>>> Livro não encontrado na biblioteca.\n");
+        }
+
+        if (encontrado) {
+            System.out.println("\n>>> Livro já está emprestado.\n");
+        } else {
+            System.out.println("\n>>> Livro não encontrado na biblioteca.\n");
+        }
     }
 }
