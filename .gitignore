@@ -1,0 +1,7 @@
+# Arquivos de build
+out/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
